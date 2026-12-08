@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Poderosa · Sant Boi</title>
+<style>
+:root{--bg:#14100d;--card:#211a15;--ink:#f4ebdd;--mute:#a99b88;--red:#d8312b;--gold:#e8b04a;--line:#3a2e25;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f0e4;--card:#fffaf1;--ink:#2a1d14;--mute:#7a6a58;--line:#e2d3bd}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+h1,h2,h3{font-family:'Trebuchet MS',Arial,sans-serif;margin:0}
+.hero{text-align:center;padding:64px 20px 36px;background:radial-gradient(circle at 50% 0,rgba(216,49,43,.28),transparent 60%)}
+.logo{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--red);color:#fff;font:700 34px 'Trebuchet MS',sans-serif;border:4px solid var(--gold);box-shadow:0 0 40px rgba(216,49,43,.5)}
+.hero h1{font-size:clamp(2.2rem,8vw,4rem);letter-spacing:.04em;text-transform:uppercase}
+.hero p{color:var(--mute);max-width:520px;margin:10px auto 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tag{padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--gold)}
+.btn{display:inline-block;margin-top:22px;padding:12px 26px;background:var(--red);color:#fff;border-radius:99px;text-decoration:none;font:700 .95rem 'Trebuchet MS',sans-serif}
+main{max-width:980px;margin:auto;padding:0 18px 60px}
+section{padding-top:44px}
+.switch{display:flex;gap:6px;justify-content:center;margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;width:max-content;max-width:100%;margin-inline:auto}
+.switch button{border:0;background:none;color:var(--mute);padding:10px 26px;border-radius:99px;font:700 1rem 'Trebuchet MS',sans-serif;cursor:pointer;transition:.3s}
+.switch button.on{background:var(--red);color:#fff}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plate{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 10px;text-align:center;cursor:pointer;color:inherit;font:inherit;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .4s,border-color .3s,box-shadow .3s}
+.plate .dish{width:min(110px,22vw);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:clamp(2rem,9vw,3.2rem);background:radial-gradient(circle,var(--bg) 52%,var(--line) 54%,var(--card) 70%);transition:transform .6s}
+.plate:hover{transform:translateY(-6px)}.plate:hover .dish{transform:rotate(12deg) scale(1.08)}
+.plate h3{font-size:clamp(.95rem,3.6vw,1.2rem)}
+.plate.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 40px rgba(232,176,74,.18);transform:translateY(-6px)}
+.plates.open .plate:not(.on){opacity:.5;transform:scale(.94)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.3,.8,.3,1)}
+.panel.open{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:16px;padding:22px 22px 10px}
+.menu h3{color:var(--gold);margin:6px 0 10px;font-size:1.25rem}
+.sub{color:var(--red);font:700 .78rem 'Trebuchet MS',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:16px 0 4px}
+.item{display:flex;align-items:baseline;gap:8px;padding:9px 0;opacity:0;transform:translateY(14px)}
+.item::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--mute);opacity:.5}
+.item span:first-child{order:1}.item b{order:3;color:var(--gold);font-family:'Trebuchet MS',sans-serif;white-space:nowrap}
+.panel.open .item{animation:in .5s forwards;animation-delay:calc(var(--i)*55ms + 250ms)}
+@keyframes in{to{opacity:1;transform:none}}
+.note{color:var(--mute);font-size:.85rem;padding:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{font-size:1rem;color:var(--gold);margin-bottom:8px}
+.box li{margin:3px 0;color:var(--mute)}.box ul{margin:0;padding-left:18px}
+h2.t{text-align:center;font-size:1.8rem;margin-bottom:6px}
+footer{text-align:center;color:var(--mute);padding:30px 18px 50px;border-top:1px solid var(--line);font-size:.9rem}
+footer a{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<header class="hero">
+<div class="logo">LP</div>
+<h1>La Poderosa</h1>
+<p>Bocadillos, tapas, torradas y buenos cócteles en Sant Boi. Ambiente acogedor, terraza y buena música.</p>
+<div class="tags"><span class="tag">🍹 Buenos cócteles</span><span class="tag">☀️ Terraza</span><span class="tag">🥂 Happy hour</span><span class="tag">🌈 LGBTQ+ friendly</span></div>
+<a class="btn" href="#carta">Ver la carta</a> <a class="btn" href="tel:+34648416119" style="background:transparent;border:2px solid var(--gold);color:var(--gold)">📞 Llamar · 648 41 61 19</a>
+</header>
+<main>
+<section id="carta">
+<h2 class="t">Nuestra carta</h2>
+<div class="switch"><button class="on" data-t="comida">🍽️ Comida</button><button data-t="bebida">🍹 Bebidas</button></div>
+<div id="plates" class="plates"></div>
+<div id="panel" class="panel"><div><div class="menu" id="menu"></div></div></div>
+</section>
+
+<section>
+<h2 class="t">El local</h2><br>
+<div class="grid">
+<div class="box"><h3>Servicio</h3><ul><li>Terraza</li><li>Comer allí</li><li>A domicilio</li><li>Se aceptan reservas</li></ul></div>
+<div class="box"><h3>Qué ofrecemos</h3><ul><li>Comida en el bar</li><li>Cerveza, vino, licores y cócteles</li><li>Happy hour de bebidas y comida</li><li>Ideal para bailar</li></ul></div>
+<div class="box"><h3>Ambiente</h3><ul><li>Acogedor, de moda e informal</li><li>Ideal para grupos</li><li>Amigable con la comunidad LGBTQ+</li><li>Espacio seguro para personas trans</li></ul></div>
+<div class="box"><h3>Accesibilidad</h3><ul><li>Acceso para sillas de ruedas</li><li>Aseo adaptado</li><li>Asientos adaptados</li><li>Aparcamiento adaptado</li></ul></div>
+<div class="box"><h3>Servicios</h3><ul><li>Aseos</li><li>Wi-Fi gratis</li><li>Sitio para sentarse</li></ul></div>
+<div class="box"><h3>Pagos y aparcamiento</h3><ul><li>Tarjetas de crédito y débito</li><li>Aparcamiento en calle, de pago y gratuito</li></ul></div>
+</div>
+</section>
+<section id="horario"><h2 class="t">Horario</h2><br><div class="box" style="max-width:520px;margin:auto"><table id="hrs" style="width:100%;border-collapse:collapse"><tr data-d="1"><td>Lunes</td><td align="right">Cerrado</td></tr><tr data-d="2"><td>Martes</td><td align="right">17:00–23:30</td></tr><tr data-d="3"><td>Miércoles</td><td align="right">17:00–23:30</td></tr><tr data-d="4"><td>Jueves</td><td align="right">17:00–23:30</td></tr><tr data-d="5"><td>Viernes</td><td align="right">17:00–3:00</td></tr><tr data-d="6"><td>Sábado</td><td align="right">17:00–3:00</td></tr><tr data-d="0"><td>Domingo</td><td align="right">17:00–23:30</td></tr></table><p class="note" style="margin:10px 0 0">El horario podría cambiar en festivos.</p><div style="text-align:center"><a class="btn" href="tel:+34648416119">📞 Llamar para reservar</a></div></div></section>
+<style>#hrs td{padding:9px 6px;border-bottom:1px solid var(--line)}#hrs small{color:var(--mute)}#hrs tr{transition:background .4s}#hrs tr.hoy td{background:#ffd500;color:#1a1200;font-weight:700}#hrs tr.hoy td:first-child{border-radius:10px 0 0 10px}#hrs tr.hoy td:last-child{border-radius:0 10px 10px 0}#hrs tr.hoy td:first-child::after{content:" · hoy";font-size:.8rem}</style>
+<section id="resena"><div class="box" style="text-align:center;padding:34px 20px"><div style="font-size:2rem">⭐⭐⭐⭐⭐</div><h2 class="t">¿Te lo has pasado bien?</h2><p style="color:var(--mute)">«Buenas tapas, mejores cócteles y un ambiente de lo más acogedor». Si te gustó La Poderosa, cuéntaselo al mundo: una reseña nos ayuda un montón.</p><a class="btn" href="https://www.google.com/maps?cid=6853086204346013215" target="_blank" rel="noopener">Dejar una reseña en Google</a></div></section>
+</main>
+<footer>
+<p>📍 Sant Boi de Llobregat · <a href="https://www.google.com/maps/place/La+Poderosa/@41.3506353,2.0329032,17z" target="_blank" rel="noopener">Cómo llegar</a> · Instagram @lapoderosasantboi</p>
+<p>La Poderosa · Sant Boi</p>
+</footer>
+<script>
+// === EDITA AQUÍ LA CARTA. price: null muestra "Consultar" ===
+const P=null;
+const MENU={
+comida:[
+{k:"Entrantes",e:"🫒",groups:[{n:"Aperitivo",items:[["Olivas rellenas","2,95 €"],["Berberechos","5,95 €"],["Patatas chips","1,50 €"],["Boquerones en vinagre","6,95 €"],["Mejillones en escabeche","5,50 €"]]}]},
+{k:"Tapas",e:"🍤",groups:[{n:"Tapas",items:[["Ensalada de atún","6,50 €"],["Patatas La Poderosa","5,95 €"],["Bravas","4,95 €"],["Nachos","5,95 €"],["Plato de queso manchego","9,95 €"],["Plato de jamón ibérico","12,95 €"],["Plato de fuet","7,95 €"],["Surtido de ibéricos","9,95 €"],["Surtido de quesos","8,95 €"]]},{n:"Perrito",items:[["Perrito La Poderosa","6 €"]]}]},
+{k:"Bocadillos",e:"🥪",groups:[{n:"Bocadillos",items:[["Jamón ibérico","9,95 €"],["Jamón ibérico con queso de cabra, azul, manchego o brie","11,95 €"],["Jamón serrano","4,25 €"],["Jamón york","3,95 €"],["Queso manchego","5,95 €"],["Fuet","3,95 €"],["Lomo embuchado","4,95 €"],["Atún","4,50 €"],["Sobrasada","3,95 €"],["Chorizo ibérico","5,95 €"],["Bikini (sándwich jamón y queso)","2,75 €"],["Mallorquín (sándwich sobrasada)","2,75 €"]]},{n:"Torradas",items:[["Jamón ibérico","11,95 €"],["Jamón ibérico con queso de cabra, azul, manchego o brie","13,95 €"],["Jamón serrano","6,50 €"],["Queso manchego","7,95 €"],["Fuet","5,95 €"],["Lomo embuchado","6,95 €"],["Atún","6,50 €"],["Sobrasada","5,95 €"],["Chorizo","7,95 €"],["Atún, escalibada y anchoas","10,95 €"]]},{n:"Promos",items:[["Caña o refresco + bocadillo frío a elegir","12 €"]]}]}],
+bebida:[
+{k:"Cervezas",e:"🍺",groups:[
+ {n:"Para refrescar",items:[["Caña",P],["Jarra",P],["Refrescos",P],["Vino",P]]}]},
+{k:"Combinados",e:"🥃",groups:[
+ {n:"Con Red Bull (+ suplemento)",items:[["Gin",P],["Ron",P],["Whisky",P],["Vodka",P],["Licor 43 o Malibu",P]]},
+ {n:"Oferta",items:[["Combinado seleccionado","5 €"]]}]},
+{k:"Chupitos",e:"🍓",groups:[
+ {n:"Cócteles y shots",items:[["Chupito de la casa",P],["Cóctel del día",P]]}]}]};
+const $=s=>document.querySelector(s);let tab="comida",cur=-1;
+function drawPlates(){$("#plates").innerHTML=MENU[tab].map((c,i)=>`<button class="plate" data-i="${i}"><div class="dish">${c.e}</div><h3>${c.k}</h3></button>`).join("");$("#plates").classList.remove("open")}
+function show(i){const c=MENU[tab][i];let n=0;
+ $("#menu").innerHTML=`<h3>${c.k}</h3>`+c.groups.map(g=>`<div class="sub">${g.n}</div>`+g.items.map(it=>`<div class="item" style="--i:${n++}"><span>${it[0]}</span><b>${it[1]||"Consultar"}</b></div>`).join("")).join("")+`<p class="note">Precios sujetos a cambios. Pregunta por el happy hour.</p>`}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".switch button");
+ if(t){document.querySelectorAll(".switch button").forEach(b=>b.classList.toggle("on",b===t));tab=t.dataset.t;cur=-1;$("#panel").classList.remove("open");drawPlates();return}
+ const p=e.target.closest(".plate");if(!p)return;const i=+p.dataset.i,pan=$("#panel");
+ if(i===cur){cur=-1;pan.classList.remove("open");$("#plates").classList.remove("open");p.classList.remove("on");return}
+ const swap=()=>{show(i);cur=i;document.querySelectorAll(".plate").forEach(x=>x.classList.toggle("on",x===p));$("#plates").classList.add("open");pan.classList.remove("open");void pan.offsetWidth;pan.classList.add("open");setTimeout(()=>pan.scrollIntoView({behavior:"smooth",block:"nearest"}),300)};
+ if(pan.classList.contains("open")){pan.classList.remove("open");setTimeout(swap,350)}else swap()});
+drawPlates();
+function marcaHoy(){document.querySelectorAll('#hrs tr').forEach(r=>r.classList.toggle('hoy',+r.dataset.d===new Date().getDay()))}marcaHoy();setInterval(marcaHoy,60000);
+</script></body></html>
